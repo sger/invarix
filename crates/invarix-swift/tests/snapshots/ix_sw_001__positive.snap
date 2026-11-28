@@ -1,0 +1,24 @@
+---
+source: crates/invarix-swift/tests/ix_sw_001.rs
+expression: "render(&scan_fixture(\"positive.swift\")?)?"
+---
+4:22-4:41 warning [IX-SW-001] class=Pattern confidence=High
+  evidence: "@unchecked Sendable"
+  message: `Counter` is marked `@unchecked Sendable`: the compiler no longer checks that it is safe to share across concurrency domains, so responsibility for thread safety moves to the implementation. This is a syntax pattern, not proof of a data race; review that all mutable state is protected by synchronization.
+  reference: swift-migration-guide-manual-synchronization <https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/commonproblems/#Manual-Synchronization>
+9:20-9:39 warning [IX-SW-001] class=Pattern confidence=High
+  evidence: "@unchecked Sendable"
+  message: `Box` is marked `@unchecked Sendable`: the compiler no longer checks that it is safe to share across concurrency domains, so responsibility for thread safety moves to the implementation. This is a syntax pattern, not proof of a data race; review that all mutable state is protected by synchronization.
+  reference: swift-migration-guide-manual-synchronization <https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/commonproblems/#Manual-Synchronization>
+17:21-17:40 warning [IX-SW-001] class=Pattern confidence=High
+  evidence: "@unchecked Sendable"
+  message: `Registry` is marked `@unchecked Sendable`: the compiler no longer checks that it is safe to share across concurrency domains, so responsibility for thread safety moves to the implementation. This is a syntax pattern, not proof of a data race; review that all mutable state is protected by synchronization.
+  reference: swift-migration-guide-manual-synchronization <https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/commonproblems/#Manual-Synchronization>
+19:47-19:72 warning [IX-SW-001] class=Pattern confidence=High
+  evidence: "@unchecked Swift.Sendable"
+  message: `Session` is marked `@unchecked Sendable`: the compiler no longer checks that it is safe to share across concurrency domains, so responsibility for thread safety moves to the implementation. This is a syntax pattern, not proof of a data race; review that all mutable state is protected by synchronization.
+  reference: swift-migration-guide-manual-synchronization <https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/commonproblems/#Manual-Synchronization>
+23:24-23:43 warning [IX-SW-001] class=Pattern confidence=High
+  evidence: "@unchecked Sendable"
+  message: `Handle` is marked `@unchecked Sendable`: the compiler no longer checks that it is safe to share across concurrency domains, so responsibility for thread safety moves to the implementation. This is a syntax pattern, not proof of a data race; review that all mutable state is protected by synchronization.
+  reference: swift-migration-guide-manual-synchronization <https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/commonproblems/#Manual-Synchronization>

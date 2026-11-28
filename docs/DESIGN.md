@@ -282,7 +282,7 @@ One binary, `invarix`; commands are split into deterministic ones (no model, no 
 
 **Output:** human-readable by default; `--format json` gives versioned JSON on stdout, with logs on stderr only. SARIF comes later.
 
-**Exit codes:** 0 clean, 1 findings at or above `--fail-on` (default `error`), 2 usage or configuration error, 3 tool failure (for example the compiler did not run).
+**Exit codes:** 0 clean, 1 findings at or above `--fail-on` (default `warning` for now, chosen by the owner for M1; revisit when severities are configurable), 2 usage or configuration error, 3 tool failure (for example the compiler did not run).
 
 **Configuration** in `invarix.toml` at the workspace root. Precedence, lowest to highest: built-in defaults, user config (`~/.config/invarix/config.toml`), project config, environment variables, command-line flags. Unknown keys are errors, not warnings. Secrets are never read from project config.
 

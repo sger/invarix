@@ -1,0 +1,46 @@
+---
+source: crates/invarix-cli/tests/scan.rs
+expression: out
+---
+{
+  "schema_version": 1,
+  "findings": [
+    {
+      "schema_version": 1,
+      "rule_id": "IX-SW-001",
+      "class": "pattern",
+      "severity": "warning",
+      "confidence": "high",
+      "source_id": "stdin:f294a2f2d6e92581",
+      "path": null,
+      "range": {
+        "start": {
+          "offset": 21,
+          "line": 1,
+          "column": 22,
+          "utf16_column": 22
+        },
+        "end": {
+          "offset": 40,
+          "line": 1,
+          "column": 41,
+          "utf16_column": 41
+        }
+      },
+      "related": [],
+      "message": "`Counter` is marked `@unchecked Sendable`: the compiler no longer checks that it is safe to share across concurrency domains, so responsibility for thread safety moves to the implementation. This is a syntax pattern, not proof of a data race; review that all mutable state is protected by synchronization.",
+      "evidence": "@unchecked Sendable",
+      "references": [
+        {
+          "id": "swift-migration-guide-manual-synchronization",
+          "title": "Migrating to Swift 6: Common Compiler Errors, Manual Synchronization",
+          "url": "https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/commonproblems/#Manual-Synchronization"
+        }
+      ],
+      "assumptions": [],
+      "capabilities": [
+        "syntax"
+      ]
+    }
+  ]
+}

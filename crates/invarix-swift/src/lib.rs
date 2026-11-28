@@ -1,17 +1,17 @@
-//! Swift application of Invarix: syntax rules and compiler diagnostics for Swift 6
-//! concurrency migration.
+//! Swift application of Invarix: syntax rules for Swift 6 concurrency migration.
 //!
-//! Empty in milestone M0.1; scanning arrives in M1. This crate stays synchronous and has
-//! no network access.
+//! [`Scanner`] parses a [`invarix_core::Source`] with Tree-sitter (ADR 0001), exposes the
+//! result to rules only through the parser-independent [`SyntaxTree`] trait, runs every
+//! rule in [`registry::rules`] in a fixed order and returns sorted findings.
+//!
+//! This crate stays synchronous and has no network access.
 
-// Declared now so the crate graph matches docs/DESIGN.md; real use arrives in M1.
-// Remove this line once the crate uses `invarix_core` items.
-use invarix_core as _;
+pub mod registry;
+pub mod rule;
+pub mod rules;
+pub mod scan;
+pub mod syntax;
 
-// The parser experiment (M0.2, tests/parser_experiment.rs) is the only user of these
-// optional dependencies; this keeps cargo's `unused_dependencies` lint quiet when the
-// `parser-experiment` feature is on. Revisit when ADR 0001 is accepted.
-#[cfg(feature = "parser-experiment")]
-use tree_sitter as _;
-#[cfg(feature = "parser-experiment")]
-use tree_sitter_swift as _;
+pub use rule::{Rule, RuleContext, RuleMeta, StaticReference};
+pub use scan::{PARTIAL_ANALYSIS_ID, ScanError, Scanner};
+pub use syntax::{NodeId, SyntaxNode, SyntaxTree};

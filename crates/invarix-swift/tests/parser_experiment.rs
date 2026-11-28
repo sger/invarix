@@ -1,4 +1,3 @@
-#![cfg(feature = "parser-experiment")]
 //! Parser experiment for M0.2 (see `docs/adr/0001-swift-parser.md`).
 //!
 //! Parses every fixture in `fixtures/swift/parser/` with `tree-sitter-swift` and records,
@@ -12,9 +11,10 @@
 //!
 //! The expectations below are the observed results with tree-sitter 0.26 and
 //! tree-sitter-swift 0.7.4. A grammar upgrade that changes any of them fails this test.
+//! It runs in the default suite; ADR 0001 (Accepted) makes it the grammar-upgrade canary.
 //!
-//! Run with:
-//! `cargo test -p invarix-swift --features parser-experiment --test parser_experiment -- --nocapture`
+//! Print the results table with:
+//! `cargo test -p invarix-swift --test parser_experiment -- --nocapture`
 
 use std::error::Error;
 use std::fmt::Write as _;

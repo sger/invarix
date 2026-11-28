@@ -1,0 +1,8 @@
+---
+source: crates/invarix-swift/tests/ix_sw_001.rs
+expression: "render(&scan_fixture(\"legitimate_use.swift\")?)?"
+---
+6:29-6:48 warning [IX-SW-001] class=Pattern confidence=High
+  evidence: "@unchecked Sendable"
+  message: `ThumbnailCache` is marked `@unchecked Sendable`: the compiler no longer checks that it is safe to share across concurrency domains, so responsibility for thread safety moves to the implementation. This is a syntax pattern, not proof of a data race; review that all mutable state is protected by synchronization.
+  reference: swift-migration-guide-manual-synchronization <https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/commonproblems/#Manual-Synchronization>

@@ -7,6 +7,12 @@ rust-version.workspace = true
 repository.workspace = true
 
 [dependencies]
+# Findings are serialised by the CLI (`--format json`).
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
 
 [lints]
 workspace = true

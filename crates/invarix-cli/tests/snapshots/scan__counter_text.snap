@@ -1,0 +1,5 @@
+---
+source: crates/invarix-cli/tests/scan.rs
+expression: out
+---
+Counter.swift:1:22: warning: [IX-SW-001] `Counter` is marked `@unchecked Sendable`: the compiler no longer checks that it is safe to share across concurrency domains, so responsibility for thread safety moves to the implementation. This is a syntax pattern, not proof of a data race; review that all mutable state is protected by synchronization.

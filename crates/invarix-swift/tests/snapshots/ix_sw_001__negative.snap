@@ -1,0 +1,5 @@
+---
+source: crates/invarix-swift/tests/ix_sw_001.rs
+expression: "render(&scan_fixture(\"negative.swift\")?)?"
+---
+

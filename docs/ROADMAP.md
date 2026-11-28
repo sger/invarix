@@ -34,10 +34,10 @@ LSP, editor extension, SARIF and baselines come after milestone 5.
 
 ## Milestone 1 — Deterministic scan
 
-- [ ] **M1.1 Core model.** `Source`, `SourceId`, `LineIndex` (UTF-8 offsets → line/col and
+- [x] **M1.1 Core model.** `Source`, `SourceId`, `LineIndex` (UTF-8 offsets → line/col and
       UTF-16), `Finding`, `FindingClass`, `Severity`, `Confidence`. Property tests for offsets.
-- [ ] **M1.2 Rule engine.** `Rule` trait, static registry, fixed order, rule metadata.
-- [ ] **M1.3 IX-SW-001** `@unchecked Sendable`, with positive, negative, legitimate-use,
+- [x] **M1.2 Rule engine.** `Rule` trait, static registry, fixed order, rule metadata.
+- [x] **M1.3 IX-SW-001** `@unchecked Sendable`, with positive, negative, legitimate-use,
       malformed fixtures and snapshot tests.
 - [ ] **M1.4 CLI scan.** `invarix scan <paths>` and `--stdin --language swift`;
       text output as `file:line:col: severity: [rule] message`; `--format json`;

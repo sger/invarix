@@ -1,0 +1,11 @@
+---
+source: crates/invarix-swift/tests/ix_sw_001.rs
+expression: "render(&scan_fixture(\"malformed.swift\")?)?"
+---
+1:1-8:1 info [IX-SW-000] class=Recommendation confidence=High
+  evidence: ""
+  message: Syntax error: lines 1-8 could not be parsed (1 syntax problem in this file). Findings for this file may be incomplete.
+3:22-3:41 warning [IX-SW-001] class=Pattern confidence=High
+  evidence: "@unchecked Sendable"
+  message: `Counter` is marked `@unchecked Sendable`: the compiler no longer checks that it is safe to share across concurrency domains, so responsibility for thread safety moves to the implementation. This is a syntax pattern, not proof of a data race; review that all mutable state is protected by synchronization.
+  reference: swift-migration-guide-manual-synchronization <https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/commonproblems/#Manual-Synchronization>

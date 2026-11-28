@@ -16,6 +16,10 @@ repository = "https://github.com/sger/invarix"
 
 [workspace.dependencies]
 # Shared versions go here when a second crate needs the same dependency.
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+proptest = "1"
+insta = "1"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
