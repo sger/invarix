@@ -1,0 +1,19 @@
+[package]
+name = "invarix-cli"
+description = "Command-line interface for Invarix."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "invarix"
+path = "src/main.rs"
+
+[dependencies]
+invarix-core = { path = "../invarix-core" }
+invarix-swift = { path = "../invarix-swift" }
+clap = { version = "4", features = ["derive"] }
+
+[lints]
+workspace = true

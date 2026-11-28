@@ -1,0 +1,13 @@
+[package]
+name = "invarix-swift"
+description = "Swift-specific scanning and diagnostics for Invarix."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+invarix-core = { path = "../invarix-core" }
+
+[lints]
+workspace = true

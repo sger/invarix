@@ -1,7 +1,11 @@
 [workspace]
 resolver = "3"
-# Crates are added by `cargo new` as milestones need them. Start empty.
-members = []
+# Crates are added as milestones need them, never as empty shells.
+members = [
+    "crates/invarix-core",
+    "crates/invarix-swift",
+    "crates/invarix-cli",
+]
 
 [workspace.package]
 version = "0.1.0"
