@@ -1,0 +1,14 @@
+/target
+# Invarix session data and checkpoints
+.invarix/
+# Swift fixture build output
+.build/
+.swiftpm/
+# Snapshot review leftovers
+*.snap.new
+*.pending-snap
+# macOS
+.DS_Store
+# Local env and secrets
+.env
+.env.*
