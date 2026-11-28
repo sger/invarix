@@ -8,6 +8,14 @@ repository.workspace = true
 
 [dependencies]
 invarix-core = { path = "../invarix-core" }
+# Parser experiment only (M0.2, docs/adr/0001-swift-parser.md). Not built by default.
+# tree-sitter 0.27 needs Rust 1.90; the workspace MSRV is 1.85.
+tree-sitter = { version = "0.26", optional = true }
+tree-sitter-swift = { version = "0.7", optional = true }
+
+[features]
+# Builds tests/parser_experiment.rs: parses fixtures/swift/parser/ with tree-sitter.
+parser-experiment = ["dep:tree-sitter", "dep:tree-sitter-swift"]
 
 [lints]
 workspace = true

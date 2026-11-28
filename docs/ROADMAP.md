@@ -22,10 +22,10 @@ LSP, editor extension, SARIF and baselines come after milestone 5.
 
 ## Milestone 0 — Foundation
 
-- [ ] **M0.1 Skeleton and CI.** Crates `invarix-core`, `invarix-swift`, `invarix-cli`
+- [x] **M0.1 Skeleton and CI.** Crates `invarix-core`, `invarix-swift`, `invarix-cli`
       (binary named `invarix`). GitHub Actions: fmt, clippy, test, dependency check.
       `scripts/check-deps.sh`. *Done when:* CI is green and `invarix --version` prints.
-- [ ] **M0.2 Parser experiment.** ~15 original Swift fixtures covering modern concurrency
+- [x] **M0.2 Parser experiment.** ~15 original Swift fixtures covering modern concurrency
       syntax plus malformed and Unicode files. Parse each with Tree-sitter; compare with
       `swiftc -parse`. *Done when:* `docs/adr/0001-swift-parser.md` is accepted with the
       results table.
